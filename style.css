@@ -1,0 +1,142 @@
+/* Northline Demo Studio - demo website for a Tiny Ant tutorial */
+
+:root {
+  --bg: #fdf7f0;
+  --bg-alt: #f8efe4;
+  --card: #ffffff;
+  --ink: #1d1813;
+  --muted: #6d6055;
+  --line: #e9dbcc;
+  --accent: #e2601e;
+  --accent-dark: #c54f12;
+  --radius: 16px;
+  --wrap: 1340px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 40px; }
+
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 700; }
+h1 { font-size: clamp(2.8rem, 4.6vw, 4.5rem); }
+h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+h3 { font-size: 1.4rem; margin-bottom: 10px; }
+p { margin: 0 0 18px; }
+a { color: var(--accent-dark); }
+
+/* ---------- header ---------- */
+.site-head {
+  background: rgba(253, 247, 240, 0.92);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(6px);
+}
+.head-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; min-height: 86px;
+}
+.brand {
+  font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em;
+  text-decoration: none; color: var(--ink); white-space: nowrap;
+}
+.brand span {
+  display: inline-block; margin-left: 10px; padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  font-weight: 500; font-size: 0.95rem; color: var(--muted); letter-spacing: 0;
+}
+.nav { display: flex; gap: 34px; }
+.nav a {
+  text-decoration: none; color: var(--muted); font-size: 1.02rem; font-weight: 500;
+  padding: 6px 0; border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--ink); }
+.nav a.is-active { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- hero / page head ---------- */
+.hero { padding: 110px 0 96px; }
+.page-head { padding: 84px 0 60px; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.82rem;
+  font-weight: 600; color: var(--accent); margin-bottom: 22px;
+}
+.hero h1, .page-head h1 { max-width: 20ch; }
+.lede {
+  font-size: clamp(1.15rem, 1.5vw, 1.38rem);
+  color: var(--muted); max-width: 62ch; margin-top: 26px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+.btn {
+  display: inline-block; padding: 17px 34px; border-radius: 999px;
+  font-size: 1.05rem; font-weight: 600; text-decoration: none;
+  border: 2px solid transparent; transition: transform .12s ease, background .12s ease;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--bg); }
+.btn:active { transform: translateY(1px); }
+
+/* ---------- bands and cards ---------- */
+.band { padding: 86px 0; border-top: 1px solid var(--line); background: var(--bg-alt); }
+.band.narrow { background: var(--bg); }
+.band h2 { margin-bottom: 44px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 38px 34px;
+}
+.card p { color: var(--muted); margin-bottom: 0; }
+.card ul { margin: 20px 0 0; padding-left: 20px; color: var(--muted); }
+.card li { margin-bottom: 8px; }
+
+.card.price .amount {
+  font-size: 2.1rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em;
+  margin: 4px 0 16px;
+}
+.card.price .amount span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.card.featured { border-color: var(--accent); box-shadow: 0 10px 30px rgba(226, 96, 30, 0.1); }
+.fineprint { margin-top: 32px; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- prose ---------- */
+.prose { max-width: 74ch; }
+.prose h2 { font-size: 1.5rem; margin: 44px 0 14px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { color: var(--muted); }
+
+/* ---------- closing strip ---------- */
+.strip { padding: 80px 0; border-top: 1px solid var(--line); }
+.strip-inner h2 { max-width: 24ch; margin-bottom: 0; }
+.strip .cta-row { margin-top: 32px; }
+
+/* ---------- footer ---------- */
+.site-foot { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 38px 0; }
+.foot-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+}
+.demo-note { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.foot-nav { display: flex; gap: 26px; }
+.foot-nav a { color: var(--muted); text-decoration: none; font-size: 0.98rem; }
+.foot-nav a:hover { color: var(--ink); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: 1fr; }
+  .wrap { padding: 0 24px; }
+  .hero { padding: 72px 0 60px; }
+  .nav { gap: 20px; }
+}
